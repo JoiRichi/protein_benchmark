@@ -1,0 +1,16 @@
+name: seqexp-base
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - biopython=1.83
+  - numpy=1.26
+  - pandas=2.2
+  - scikit-learn=1.4
+  - scipy=1.11
+  - joblib=1.3
+  - pip:
+      - profeatx==0.1.0; python_version>='3.10' # placeholder, handled by script if present

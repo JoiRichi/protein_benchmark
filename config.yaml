@@ -1,0 +1,50 @@
+# INPUTS
+alignment_fasta: "data/sequences.fasta"
+labels_csv: "data/labels.csv"
+experiment_ids: "data/experiment_ids.txt"
+
+# ENCODINGS (one-hot is the gold baseline from the MSA)
+# Amino acid alphabet including alignment gaps
+aa_alphabet: "-ACDEFGHIKLMNPQRSTVWY"
+
+experiment_size : 0.20
+
+random_seed : 42
+
+encodings:
+  - onehot
+  - CKSAAP
+  - CT
+  - KSCT
+  - DPC
+  - CTDT
+  - TPC
+  - CTDD
+  - AAC
+  - APAAC
+  - CTDC
+  - PAAC
+
+# ProFeatX method name mapping (if CLI/API expects different keys)
+profeatx_map:
+  ZS: "ZS"
+  NMB: "NMB"
+  Moran: "Moran"
+  Geary: "Geary"
+  CTD: "CTDC"  # Use just one of the CTD variants for simplicity
+  PseAAC: "PAAC"  # ProFeatX uses PAAC instead of PseAAC
+  CTriad: "CT"  # ProFeatX uses CT for conjoint triad
+  CkSTriad: "CKSAAP"  # Similar k-spaced method
+
+# MODELING
+cv_folds: 5
+rf_grid:
+  n_estimators: [200, 500, 1000]
+  max_depth: [10, 20, 30]
+  min_samples_leaf: [1, 2, 4]
+  max_features: ["sqrt", "log2"]
+
+# ROBUSTNESS TESTS
+missing_strategies: ["right","left","center","random"]
+missing_percents: [0,10,20,30,40,50,60,70]  # 0 = full
+random_seeds: [1,2,3]
